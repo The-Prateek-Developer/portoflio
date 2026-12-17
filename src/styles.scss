@@ -1,0 +1,173 @@
+@use '@angular/material' as mat;
+@import 'tailwindcss';
+
+html {
+  color-scheme: light;
+  scroll-padding-top: 96px;
+  @include mat.theme((
+    color: (
+      primary: mat.$azure-palette,
+      tertiary: mat.$cyan-palette,
+    ),
+    typography: 'Plus Jakarta Sans',
+    density: 0,
+  ));
+}
+
+:root {
+  --bg-canvas: #f3f7fd;
+  --bg-canvas-alt: #eaf1fb;
+  --cobalt-primary: #175ddc;
+  --cobalt-deep: #0b3a9e;
+  --cobalt-bright: #1e6df2;
+  --cyan-vault: #2be0e8;
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --neu-shadow-dark: rgba(182, 200, 230, 0.58);
+  --neu-shadow-light: rgba(255, 255, 255, 0.96);
+}
+
+body {
+  font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  background-color: var(--bg-canvas);
+  background-image:
+    radial-gradient(at 15% 5%, rgba(23, 93, 220, 0.08) 0px, transparent 50%),
+    radial-gradient(at 88% 12%, rgba(43, 224, 232, 0.1) 0px, transparent 42%),
+    radial-gradient(at 50% 90%, rgba(23, 93, 220, 0.06) 0px, transparent 55%);
+  color: var(--text-primary);
+  margin: 0;
+  overflow-x: clip;
+}
+
+.font-mono-code {
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+}
+
+/* Signature Neumorphism + Glassmorphism Hybrid Surfaces */
+.neu-glass-card {
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.86), rgba(240, 246, 255, 0.72));
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.82);
+  box-shadow:
+    12px 12px 28px var(--neu-shadow-dark),
+    -10px -10px 24px var(--neu-shadow-light),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.neu-glass-card:hover {
+  box-shadow:
+    16px 18px 34px rgba(173, 194, 228, 0.65),
+    -12px -12px 28px rgba(255, 255, 255, 1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95);
+}
+
+.neu-inset-well {
+  background: linear-gradient(145deg, #e8f0fc, #f5f9ff);
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  box-shadow:
+    inset 5px 5px 12px rgba(186, 203, 232, 0.52),
+    inset -5px -5px 12px rgba(255, 255, 255, 0.92);
+}
+
+.neu-pill-btn {
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.92), rgba(238, 245, 255, 0.85));
+  border: 1px solid rgba(255, 255, 255, 0.88);
+  box-shadow:
+    6px 6px 14px rgba(184, 202, 232, 0.5),
+    -5px -5px 12px rgba(255, 255, 255, 0.96);
+  transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.neu-pill-btn:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    8px 10px 18px rgba(175, 196, 230, 0.6),
+    -6px -6px 14px rgba(255, 255, 255, 1);
+}
+
+.neu-pill-btn:active {
+  transform: translateY(0);
+  box-shadow:
+    inset 3px 3px 7px rgba(184, 202, 232, 0.55),
+    inset -3px -3px 7px rgba(255, 255, 255, 0.9);
+}
+
+/* Bitwarden-Inspired Cobalt Stage & Frosted Glass */
+.cobalt-stage {
+  background: linear-gradient(135deg, #0b3a9e 0%, #175ddc 52%, #1d6ef2 100%);
+  box-shadow:
+    0 28px 60px -18px rgba(17, 72, 184, 0.48),
+    0 12px 24px -10px rgba(15, 23, 42, 0.16),
+    inset 0 1px 1px rgba(255, 255, 255, 0.32);
+  position: relative;
+  overflow: hidden;
+}
+
+.cobalt-stage::before {
+  content: '';
+  position: absolute;
+  inset: -20% -10% auto auto;
+  width: 68%;
+  height: 140%;
+  background: linear-gradient(155deg, rgba(255, 255, 255, 0.12) 0%, rgba(43, 224, 232, 0.08) 45%, transparent 72%);
+  transform: rotate(14deg);
+  pointer-events: none;
+}
+
+.glass-on-cobalt {
+  background: rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  box-shadow:
+    0 16px 36px rgba(7, 29, 86, 0.26),
+    inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+
+.glass-white-floating {
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.95);
+  box-shadow:
+    0 20px 40px -12px rgba(9, 34, 96, 0.32),
+    0 4px 12px rgba(15, 23, 42, 0.08);
+}
+
+/* Vault Pill Gradient (Signature Reference Accent) */
+.vault-pill-gradient {
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0.12) 44%, #2be0e8 44.2%, #23d4ec 100%);
+  border: 1px solid rgba(255, 255, 255, 0.38);
+  box-shadow:
+    0 18px 36px rgba(6, 26, 82, 0.34),
+    inset 0 1px 2px rgba(255, 255, 255, 0.45);
+}
+
+/* Angular Material Overrides for Neumorphic Harmony */
+.mat-mdc-snack-bar-container .mdc-snackbar__surface {
+  border-radius: 16px !important;
+  background: #0f172a !important;
+  color: #f8fafc !important;
+  box-shadow: 0 16px 34px rgba(15, 23, 42, 0.28) !important;
+}
+
+.mat-mdc-tab-group.portfolio-tabs .mat-mdc-tab-header {
+  border-bottom: none !important;
+}
+
+.mat-mdc-tab-group.portfolio-tabs .mdc-tab {
+  border-radius: 9999px !important;
+  height: 40px !important;
+  margin-right: 6px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
